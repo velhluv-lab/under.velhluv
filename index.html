@@ -1,0 +1,190 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Undertale Love ❤️</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+
+<style>
+body{
+  margin:0;
+  background:black;
+  color:white;
+  font-family:'Press Start 2P', monospace;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  text-align:center;
+}
+
+
+/* SOBRE */
+.envelope{
+  width:420px;
+  height:270px;
+  background:white;
+  border:6px solid red;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
+}
+
+
+.heart{
+  font-size:64px;
+  color:red;
+  animation:beat 1s infinite;
+}
+
+
+@keyframes beat{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.45);}
+}
+
+
+/* CARTA */
+.letter{
+  display:none;
+  background:white;
+  color:black;
+  border:6px solid red;
+  padding:30px;
+  width:90%;
+  max-width:700px;
+}
+
+
+.text{
+  margin-bottom:18px;
+  line-height:1.6;
+}
+
+
+.counter{
+  color:red;
+  margin-top:10px;
+  font-size:12px;
+}
+
+
+.save{
+  color:red;
+  margin-top:22px;
+  cursor:pointer;
+  animation:blink 1.2s infinite;
+}
+
+
+@keyframes blink{
+  0%,50%,100%{opacity:1;}
+  25%,75%{opacity:0;}
+}
+</style>
+</head>
+
+
+<body>
+
+
+<div>
+  <!-- SOBRE -->
+  <div class="envelope" id="env">
+    <div class="heart">❤</div>
+  </div>
+
+
+  <!-- CARTA -->
+  <div class="letter" id="letter">
+    <div class="text" id="msg1"></div>
+    <div class="text" id="msg2"></div>
+    <div class="counter" id="counter"></div>
+    <div class="save" id="save">★ SAVE ★</div>
+  </div>
+</div>
+
+
+<script>
+const env = document.getElementById("env");
+const letter = document.getElementById("letter");
+const msg1 = document.getElementById("msg1");
+const msg2 = document.getElementById("msg2");
+const counter = document.getElementById("counter");
+const save = document.getElementById("save");
+
+
+const text1 = "Te amo más allá de las palabras.";
+const text2 = "Cuento cada segundo para poder verte.";
+
+
+let i = 0;
+let j = 0;
+
+
+/* 18 de enero de 2026 - 7:24 PM Venezuela (UTC-4 → 23:24 UTC) */
+const start = new Date(Date.UTC(2026, 0, 18, 23, 24));
+
+
+function typeText(){
+  if(i < text1.length){
+    msg1.textContent += text1[i++];
+    setTimeout(typeText, 60);
+  } else if(j < text2.length){
+    msg2.textContent += text2[j++];
+    setTimeout(typeText, 60);
+  }
+}
+
+
+function updateCounter(){
+  const now = new Date();
+  const diff = now - start;
+
+
+  if(diff < 0){
+    counter.innerHTML = "Nuestro tiempo aún no comienza ❤️";
+    return;
+  }
+
+
+  const s = Math.floor(diff / 1000);
+  const d = Math.floor(s / 86400);
+  const h = Math.floor(s / 3600) % 24;
+  const m = Math.floor(s / 60) % 60;
+  const sec = s % 60;
+
+
+  counter.innerHTML =
+    `${d} días<br>${h} horas<br>${m} minutos<br>${sec} segundos`;
+}
+
+
+setInterval(updateCounter, 1000);
+updateCounter();
+
+
+env.onclick = () => {
+  env.style.display = "none";
+  letter.style.display = "block";
+  msg1.textContent = "";
+  msg2.textContent = "";
+  i = 0;
+  j = 0;
+  typeText();
+};
+
+
+save.onclick = () => {
+  letter.style.display = "none";
+  env.style.display = "flex";
+};
+</script>
+
+
+</body>
+</html>
